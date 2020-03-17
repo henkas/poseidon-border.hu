@@ -2,7 +2,7 @@
 <p>
   <img alt="Version" src="https://img.shields.io/badge/version-v0.1.0-blue.svg?cacheSeconds=2592000" />
   <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">
-    <img alt="License: CC BY--NC--SA 4.0" src="https://img.shields.io/badge/License-CC BY--NC--SA 4.0-yellow.svg" />
+    <img alt="License: CC BY--NC--SA 4.0" src="https://licensebuttons.net/l/by-nc-sa/4.0/88x31.png" />
   </a>
 </p>
 
