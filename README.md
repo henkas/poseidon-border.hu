@@ -7,6 +7,7 @@
 </p>
 
 > This is the website of Poseidon Elfmagic Kennel.
+> The project uses the [Pixel UI Kit Lite](https://themesberg.com/product/ui-kits/pixel-lite-free-bootstrap-4-ui-kit).
 
 ### 🏠 [Homepage](http://poseidon-border.hu)
 
