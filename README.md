@@ -2,7 +2,7 @@
 <p>
   <img alt="Version" src="https://img.shields.io/badge/version-v0.1.0-blue.svg?cacheSeconds=2592000" />
   <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">
-    <img alt="License: CC BY--NC--SA 4.0" src="https://img.shields.io/badge/License-CC BY--NC--SA 4.0-yellow.svg" />
+    <img alt="License: CC BY--NC--SA 4.0" src="https://licensebuttons.net/l/by-nc-sa/4.0/88x31.png" />
   </a>
 </p>
 
@@ -31,7 +31,7 @@ Give a ⭐️ if this project helped you!
 ## 📝 License
 
 Copyright © 2020 [Krisztián Henrik Papp](https://github.com/henkyfen).<br />
-This project is [CC BY--NC--SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) licensed.
+This project is licensed under a [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International](https://creativecommons.org/licenses/by-nc-sa/4.0/) License.
 
 ***
 _This README was generated with ❤️ by [readme-md-generator](https://github.com/kefranabg/readme-md-generator)_
