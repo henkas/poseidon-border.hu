@@ -3,7 +3,6 @@ docs
 examples
 bower.json
 CHANGELOG.md
-composer.json
 gulpfile.js
 index.a.html
 ISSUES_TEMPLATE.md
