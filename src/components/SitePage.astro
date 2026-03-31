@@ -1,0 +1,253 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { dogs, memoriam, siteCopy, socials, type Locale } from "../data/site";
+
+type Props = {
+  locale: Locale;
+  currentPath: string;
+};
+
+const { locale, currentPath } = Astro.props;
+const copy = siteCopy[locale];
+const dogList = dogs[locale];
+const memoryList = memoriam[locale];
+const switchPath = locale === "hu" ? "/en/" : "/";
+---
+
+<BaseLayout
+  title={copy.meta.title}
+  description={copy.meta.description}
+  locale={locale}
+  currentPath={currentPath}
+>
+  <header class="site-header">
+    <div class="page-shell">
+      <div class="site-header__inner">
+        <a class="brand" href={locale === "hu" ? "/" : "/en/"}>
+          <span class="brand__mark">P</span>
+          <span>
+            <strong class="brand__name">Poseidon Elfmagic Kennel</strong>
+            <span class="brand__sub">Border Collie</span>
+          </span>
+        </a>
+
+        <nav class="nav-links" aria-label={copy.languageLabel}>
+          <a href="#about">{copy.nav.about}</a>
+          <a href="#dogs">{copy.nav.dogs}</a>
+          <a href="#mydogs">{copy.nav.myDogs}</a>
+          <a href="#memoriam">{copy.nav.memoriam}</a>
+          <a href="#contact">{copy.nav.contact}</a>
+        </nav>
+
+        <div class="lang-switcher" aria-label={copy.languageLabel}>
+          <a href="/" data-active={locale === "hu"}>HU</a>
+          <a href="/en/" data-active={locale === "en"}>EN</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="page-shell">
+      <section class="hero">
+        <div class="hero__card">
+          <div class="hero__content">
+            <span class="eyebrow">{copy.hero.eyebrow}</span>
+            <h1>{copy.hero.title}</h1>
+            <p class="hero__lead">{copy.hero.intro}</p>
+
+            <div class="hero__copy">
+              {copy.hero.lines.map((line) => <p>{line}</p>)}
+            </div>
+
+            <div class="hero__actions">
+              <a class="button button--primary" href="#dogs">{copy.hero.primaryCta}</a>
+              <a class="button button--secondary" href="#contact">{copy.hero.secondaryCta}</a>
+            </div>
+
+            <div class="hero__stats">
+              {copy.hero.stats.map((stat) => (
+                <div class="stat">
+                  <strong>{stat.value}</strong>
+                  <span>{stat.label}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div class="hero__media">
+            <img src="/images/site/image04.jpg" alt="Border Collie portrait" />
+            <div class="hero__badge">
+              <strong>{copy.hero.badgeTitle}</strong>
+              <span>{copy.hero.badgeText}</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="about">
+        <div class="section-card">
+          <div class="section-heading">
+            <span class="eyebrow">{copy.about.eyebrow}</span>
+            <h2>{copy.about.title}</h2>
+            <p>{copy.about.intro}</p>
+          </div>
+
+          <div class="current-grid">
+            {copy.about.highlights.map((item) => (
+              <article class="info-chip">
+                <p>{item}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section id="dogs">
+        <div class="section-card">
+          <div class="section-heading">
+            <span class="eyebrow">{copy.dogs.eyebrow}</span>
+            <h2>{copy.dogs.title}</h2>
+            <p>{copy.dogs.intro}</p>
+          </div>
+
+          <div class="dogs-grid">
+            {dogList.map((dog) => (
+              <article class="dog-card" id={dog.id}>
+                <div class="dog-card__image">
+                  <img src={dog.image} alt={dog.fullName} />
+                </div>
+                <div class="dog-card__content">
+                  <div>
+                    <h3>{dog.callName}</h3>
+                    <p class="dog-card__title">{dog.fullName}</p>
+                  </div>
+
+                  <div class="dog-card__meta">
+                    <div>
+                      <span>{copy.dogs.birthLabel}</span>
+                      <strong>{dog.birthDate}</strong>
+                    </div>
+                    <div>
+                      <span>{copy.dogs.colorLabel}</span>
+                      <strong>{dog.color}</strong>
+                    </div>
+                    <div>
+                      <span>{copy.dogs.sexLabel}</span>
+                      <strong>{dog.sex}</strong>
+                    </div>
+                    <div>
+                      <span>{copy.dogs.statusLabel}</span>
+                      <strong>{dog.status}</strong>
+                    </div>
+                  </div>
+
+                  {dog.parent && (
+                    <p class="dog-card__parent">
+                      <span>{copy.dogs.parentLabel}:</span> {dog.parent}
+                    </p>
+                  )}
+
+                  <ul>
+                    {dog.details.map((detail) => <li>{detail}</li>)}
+                  </ul>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section id="mydogs">
+        <div class="section-card accent-card">
+          <div class="section-heading">
+            <span class="eyebrow">{copy.myDogs.eyebrow}</span>
+            <h2>{copy.myDogs.title}</h2>
+            <p>{copy.myDogs.intro}</p>
+          </div>
+
+          <div class="placeholder-grid">
+            <article class="placeholder-panel">
+              <p>{copy.myDogs.status}</p>
+            </article>
+            <article class="placeholder-photo">
+              <img src="/images/site/image08.jpg" alt="Border Collie standing outdoors" />
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="memoriam">
+        <div class="section-card memoriam-wrap">
+          <div class="section-heading">
+            <span class="eyebrow">{copy.memoriam.eyebrow}</span>
+            <h2>{copy.memoriam.title}</h2>
+            <p>{copy.memoriam.intro}</p>
+          </div>
+
+          <div class="memoriam-grid">
+            {memoryList.map((dog) => (
+              <article class="memory">
+                <h3>{dog.name}</h3>
+                <p>{dog.lived}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section id="contact">
+        <div class="contact-card">
+          <div class="contact-grid">
+            <div class="contact-content">
+              <div class="section-heading">
+                <span class="eyebrow">{copy.contact.eyebrow}</span>
+                <h2>{copy.contact.title}</h2>
+                <p>{copy.contact.intro}</p>
+              </div>
+
+              <div class="contact-details">
+                <div class="contact-block">
+                  <span>Poseidon Elfmagic Kennel</span>
+                  <strong>Fejes Zsuzsanna</strong>
+                  <p>{copy.contact.role}</p>
+                </div>
+                <div class="contact-block">
+                  <span>{copy.contact.addressLabel}</span>
+                  <p>{copy.contact.address}</p>
+                </div>
+                <div class="contact-block">
+                  <span>{copy.contact.phoneLabel}</span>
+                  <p><a href="tel:+36203654671">+36 20 365 4671</a></p>
+                </div>
+                <div class="contact-block">
+                  <span>{copy.contact.emailLabel}</span>
+                  <p><a href="mailto:info@poseidon-border.hu">info@poseidon-border.hu</a></p>
+                </div>
+                <div class="contact-block">
+                  <span>{copy.contact.socialsLabel}</span>
+                  <div class="social-list">
+                    <a class="social-link" href={socials.facebook} target="_blank" rel="noreferrer">Facebook</a>
+                    <a class="social-link" href={socials.instagram} target="_blank" rel="noreferrer">Instagram</a>
+                    <a class="social-link" href={socials.tiktok} target="_blank" rel="noreferrer">TikTok</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="contact-photo">
+              <img src="/images/site/image13.jpg" alt="Border Collie in the field" />
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="page-shell">
+      <p>{copy.footer}</p>
+      <a href={switchPath}>{locale === "hu" ? "English version" : "Magyar verzió"}</a>
+    </div>
+  </footer>
+</BaseLayout>
