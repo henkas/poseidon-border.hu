@@ -1,0 +1,16 @@
+{
+  "name": "poseidon-border-hu",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@astrojs/cloudflare": "^12.6.8",
+    "astro": "^5.6.1"
+  }
+}
