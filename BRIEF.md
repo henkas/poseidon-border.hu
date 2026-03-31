@@ -4,7 +4,7 @@
 A modern, static website for a Hungarian Border Collie sport kennel. Must deploy to GitHub Pages.
 
 ## Framework
-Use **Astro** with static site generation. It handles i18n well and deploys cleanly to GitHub Pages.
+Use **Astro** with the Cloudflare adapter. Cloudflare Pages gives us edge functions for proper geo-based language detection via the `cf-ipcountry` header.
 
 ## Content
 All content is in `scraped/main-site.md` and `scraped/sitemap.md`. Read them carefully.
@@ -35,9 +35,10 @@ Images are in `scraped/images/`.
 - Social links: Facebook, Instagram, TikTok (URLs in the content)
 - Mobile-first responsive
 
-### 4. GitHub Pages Deployment
-- Static output, no server needed
-- Include a GitHub Actions workflow for auto-deploy on push to main
+### 4. Cloudflare Pages Deployment
+- Use `@astrojs/cloudflare` adapter for SSR on the edge
+- Geo-detection middleware: read `cf-ipcountry` header → if `HU` serve Hungarian, otherwise English
+- The repo will be connected to Cloudflare Pages via Git integration (auto-deploy on push)
 
 ### 5. Images
 - Copy images from `scraped/images/` into the site's public assets
